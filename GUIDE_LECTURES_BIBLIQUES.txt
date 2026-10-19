@@ -1,0 +1,42 @@
+LECTURES BIBLIQUES (VKT 1, VKT 2, VKT 3) - GUIDE
+================================================
+
+CE QUE CA FAIT
+  Chaque dimanche, vous indiquez le passage de VKT 1, VKT 2 et VKT 3 (par exemple "Lioka 1, 2-10").
+  Dans la page et l'application des membres, le passage apparait avec le role :
+    - dans "Ma prochaine participation" (le passage de SON role) ;
+    - dans la liste de ses participations suivantes ;
+    - dans l'onglet "Dimanche" (les trois passages, pour les deux groupes) ;
+    - dans le pop-up de rappel, les notifications et le calendrier.
+  Un appui sur le passage ouvre le verset dans une Bible en ligne.
+  Les passages sont les memes pour les deux groupes (Fidirana 1 et 2) le meme dimanche.
+  Le role "Vavaka vakiteny" (VVK VKT) n'a pas de passage.
+
+1) UNE SEULE FOIS : l'adresse de la Bible en ligne
+  Onglet "6. Lectures bibliques" > bouton "Utiliser baiboly.org" (Baiboly Malagasy).
+  (Les nouveaux projets l'ont deja par defaut.)
+  Un appui sur un passage ouvre alors le CHAPITRE de ce passage sur baiboly.org
+  (par exemple "Lioka 1, 2-10" ouvre Lioka chapitre 1). Le verset exact n'est pas mis en surbrillance :
+  le passage reste ecrit dans la page ("Lioka 1, 2-10") pour que le lecteur le retrouve.
+  Cliquez sur "Tester..." et tapez un passage (surtout un livre de l'Ancien Testament, ex. "Salamo 23") pour
+  verifier que le bon chapitre s'ouvre. Si un livre ouvre une mauvaise page, dites-le : son nom est a corriger.
+  Autre Bible en ligne : "Coller un lien d'exemple..." (lien d'un chapitre ou d'un verset de cette Bible ;
+  les liens bible.com et baiboly.org sont reconnus automatiquement ; pour un autre site, envoyez le lien).
+  Sans adresse, les passages s'affichent en simple texte (sans lien).
+
+2) SAISIR LES PASSAGES (apres avoir genere le programme)
+  - Double-clic sur une case du tableau, ou "Modifier..." : tapez le passage (vide = effacer).
+  - Ou copiez 3 colonnes depuis Excel (VKT 1, VKT 2, VKT 3) puis "Coller depuis Excel". Elles suivent l'ordre des
+    dimanches. Si la 1re colonne est une DATE (JJ/MM/AAAA), chaque ligne va a sa date.
+  - Ou "Importer un fichier Excel / CSV...".
+  Ecritures comprises : Lioka 1, 2-10   Lioka 1:2-10   Lioka 1   1 Korintiana 13, 4-7   Asan'ny Apostoly 2, 1-4
+  (les noms de livres en malagasy, ainsi que les noms francais usuels, sont reconnus).
+  Un passage non reconnu s'affiche quand meme, mais sans lien : verifiez l'orthographe du livre.
+
+3) ENVOYER AUX MEMBRES
+  "Page mobile..." ou "Publier en ligne..." (comme d'habitude) : les passages et les liens voyagent avec le programme.
+  Application Android : il faut reconstruire l'APK UNE fois (les liens s'ouvrent dans le navigateur du telephone).
+
+REMARQUES
+  - Internet est necessaire pour ouvrir le verset (le texte de la Bible n'est pas dans l'application).
+  - Le Word n'est pas modifie (meme format qu'avant).
