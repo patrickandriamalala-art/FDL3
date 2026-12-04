@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Rappels.creerCanal(this);
+        Verif.programmer(getApplicationContext());     // vérification horaire des messages pour tous
 
         web = new WebView(this);
         setContentView(web);

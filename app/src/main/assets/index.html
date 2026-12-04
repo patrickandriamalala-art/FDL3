@@ -65,10 +65,25 @@ nav button b{display:block;font-size:20px;line-height:1.1}
 nav button.actif{color:var(--navy);font-weight:700;box-shadow:inset 0 3px 0 var(--navy)}
 #popup{position:fixed;inset:0;background:rgba(10,5,60,.65);display:flex;align-items:center;justify-content:center;padding:18px;z-index:10}
 #popup[hidden]{display:none}
+.lecbtn{background:none;border:none;border-bottom:1px dotted var(--navy);color:var(--navy);font:inherit;font-weight:600;padding:0;text-align:left;cursor:pointer}
+.prochain .lecbtn{color:#FFD166;border-bottom-color:#FFD166}
+#lecteur{position:fixed;inset:0;background:rgba(10,5,60,.65);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+#lecteur[hidden]{display:none}
+#lecteur .boite{background:#fff;border-radius:16px;padding:18px;max-width:560px;width:100%;max-height:86vh;overflow:auto;border-top:6px solid var(--navy)}
+#lecteur h3{margin:0 0 8px;color:var(--navy);font-size:19px}
+#lecteur .versets p{margin:7px 0;font-size:17px;line-height:1.5}
+#lecteur .versets sup{color:var(--navy);font-weight:700;margin-right:5px;font-size:12px}
+#lecteur .src{font-size:12px;color:var(--doux);margin-top:10px}
+#lecteur .actions{display:flex;gap:8px;margin-top:12px}
+#lecteur .actions .bouton{flex:1;margin-top:0;text-decoration:none;text-align:center}
+#lecteur .actions .sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}
 #popup .boite{background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;border-top:6px solid #FFD166}
 #popup h3{margin:0 0 6px;color:var(--navy);font-size:19px}
 #popup .role{font-size:24px;font-weight:800;color:var(--navy);margin:10px 0 2px}
 #popup ul{padding-left:18px;margin:8px 0}
+#popup .msg{white-space:pre-line;font-size:20px;line-height:1.4;font-weight:700;color:var(--navy);margin:14px 0}
+.carte.hafatra{background:#FFF8E1;border:1px solid #FFD166;border-left:6px solid #FFD166}
+.carte.hafatra .msg{white-space:pre-line;font-size:17px;font-weight:700;color:var(--navy)}
 footer{text-align:center;font-size:12px;color:var(--doux);padding:4px 12px 16px}
 </style>
 </head>
@@ -82,12 +97,13 @@ footer{text-align:center;font-size:12px;color:var(--doux);padding:4px 12px 16px}
 <main id="app"></main>
 <nav id="nav" hidden></nav>
 <div id="popup" hidden></div>
+<div id="lecteur" hidden></div>
 
-<script id="donnees" type="application/json">{"periode":"","genere":"","maj":"","source":"","langue":"mg","langue_libre":false,"ordre":[],"roles":4,"membres":{},"dimanches":[]}</script>
+<script id="donnees" type="application/json">{"periode":"","genere":"","maj":"","source":"","langue":"mg","langue_libre":false,"ordre":[],"roles":6,"membres":{},"dimanches":[],"roles_sup":[{"c":"VVK FGT","l":"Vavaka fangatahana"},{"c":"VVK RKT","l":"Vavaka rakitra"}]}</script>
 <script>
 (function(){
 "use strict";
-var LANGUES = {"textes":{"fr":{"titre":"Mon planning","sous_defaut":"Programme des dimanches","bienvenue_titre":"Bienvenue","bienvenue_texte":"Choisissez votre groupe, puis votre nom. Vous ne le ferez qu'une fois.","choix_nom":"Groupe {g} — qui êtes-vous ?","btn_changer":"Changer","lien_charger":"Charger un nouveau programme","moi_ligne":"{n} · groupe {g}","nav_moi":"Moi","nav_groupe":"Mon groupe","nav_dimanche":"Dimanche","nav_rappels":"Rappels","prochaine":"Ma prochaine participation","groupe_mot":"Groupe","vous":"← vous","prochaines":"Mes prochaines participations","passees":"Participations passées","aucune_part":"Aucune participation à venir.","plus_participation":"Vous n'avez plus de participation prévue dans ce programme.","pas_place":"Vous n'êtes pas encore placé(e) dans ce programme.","sur_programme":"Sur ce programme","stats_texte":"{n} participation(s) au total, dont {m} déjà passée(s).","groupe_titre":"Groupe {g} — tous les passages","note_surligne":"Votre nom est surligné.","col_dimanche":"Dimanche","dimanche_titre":"Programme d'un dimanche","aujourdhui":"Aujourd'hui","demain":"Demain","dans_jours":"dans {n} jours","il_y_a":"il y a {n} j","role5_court":"Rôle 5","equipe_titre":"Équipe :","avec_mot":"Avec :","popup_demain":"Rappel — c'est demain","popup_aujourdhui":"Rappel — c'est aujourd'hui","popup_ok":"J'ai compris","footer":"Lecture seule · programme mis à jour le","vide_titre":"Aucun programme","vide_app":"Chargez le fichier du programme reçu des responsables (FDL_Mon_Planning.html).","vide_nav":"Cette page ne contient pas de programme.","btn_charger":"Charger le programme","btn_charger_recu":"Charger le programme reçu","programme_mot":"Programme","programme_du":"du","a_heure":"à","date_inconnue":"date inconnue","en_ligne":"en ligne :","publie_le":"publié le","st_epingle":"fichier chargé à la main : conservé jusqu'à la prochaine publication","st_ajour":"programme à jour ✓","st_nouveau":"nouveau programme reçu ✓","st_horsligne":"pas de connexion : dernière version conservée","st_encours":"vérification en cours…","maj_titre":"Mise à jour du programme","maj_texte":"Le programme se met à jour tout seul quand vous ouvrez l'application avec internet.","maj_btn":"Vérifier maintenant","maj_forcer":"Utiliser la version en ligne","rapp_app_titre":"Rappels dans l'application","rapp_app_texte":"Votre téléphone vous prévient par une notification, même si l'application est fermée.","la_veille":"La veille à","le_dimanche":"Le dimanche à","n_rappels":"{n} rappel(s) programmé(s).","rapp_app_aide":"Si aucune notification n'apparaît, autorisez les notifications pour cette application dans les réglages Android.","nouveau_prog_titre":"Nouveau programme","nouveau_prog_texte":"Quand les responsables envoient un nouveau programme (fichier FDL_Mon_Planning.html), enregistrez-le sur le téléphone puis chargez-le ici. Vos rappels sont mis à jour automatiquement.","rapp_tel_titre":"Rappels sur mon téléphone","rapp_tel_texte":"Le rappel s'affiche dans les notifications du téléphone, même si cette page est fermée : il est créé dans votre application Calendrier.","heure_debut":"Heure de début du dimanche","btn_ics":"Ajouter mes {n} participation(s) au calendrier","ics_aide":"Après le téléchargement, ouvrez le fichier « FDL_….ics » et choisissez Calendrier (Google Agenda). Chaque événement porte votre rôle et affiche l'équipe. Si le programme change, rouvrez la nouvelle page et recommencez : les événements sont mis à jour sans doublon.","popup_info_titre":"Pop-up à l'ouverture","popup_info_texte":"Quand vous ouvrez cette page la veille ou le jour de votre participation, une fenêtre vous rappelle votre rôle.","jour1":"er","cal_titre":"Calendrier du téléphone","cal_aide_app":"Les événements portent votre rôle et l'équipe, avec des alarmes. Si vous ajoutez de nouveau, les anciens événements sont remplacés (pas de doublon).","btn_cal_app":"Ajouter mes {n} participation(s) au calendrier du téléphone","cal_ok":"{n} événement(s) ajouté(s) à votre calendrier ✓","cal_refuse":"Autorisation du calendrier refusée. Autorisez-la dans les réglages Android.","cal_aucun":"Aucun calendrier modifiable trouvé sur ce téléphone.","cal_erreur":"Impossible d'ajouter au calendrier.","cal_encours":"ajout en cours…"},"mg":{"titre":"Ny fandaharako","sous_defaut":"Fandaharana ny Alahady","bienvenue_titre":"Tongasoa e !!!","bienvenue_texte":"Safidio ny vondrona misy anao, dia ny anaranao. Indray mandeha ihany no hataonao izany.","choix_nom":"Vondrona {g} — iza ianao?","btn_changer":"Hanova","lien_charger":"Hampiditra fandaharana vaovao","moi_ligne":"{n} · vondrona {g}","nav_moi":"Izaho","nav_groupe":"Vondrona","nav_dimanche":"Alahady","nav_rappels":"Fampahatsiahivana","prochaine":"Ny anjarako manaraka","groupe_mot":"Vondrona","vous":"← ianao","prochaines":"Ireo anjarako manaraka","passees":"Anjara efa lasa","aucune_part":"Tsy misy anjara ho avy.","plus_participation":"Tsy misy anjara voalahatra ho anao intsony amin'ity fandaharana ity.","pas_place":"Mbola tsy voasoratra ao amin'ity fandaharana ity ianao.","sur_programme":"Amin'ity fandaharana ity","stats_texte":"Anjara {n} rehetra, ka {m} efa lasa.","groupe_titre":"Vondrona {g} — ny fandaharana rehetra","note_surligne":"Voaloko mavo ny anaranao.","col_dimanche":"Alahady","dimanche_titre":"Fandaharana ny Alahady iray","aujourdhui":"Anio","demain":"Rahampitso","dans_jours":"afaka {n} andro","il_y_a":"{n} andro lasa","role5_court":"Anjara 5","equipe_titre":"Ekipa :","avec_mot":"Miaraka amin'ny :","popup_demain":"Fampahatsiahivana — rahampitso izany","popup_aujourdhui":"Fampahatsiahivana — anio izany","popup_ok":"Takatro","footer":"Vakiana fotsiny · fandaharana nohavaozina tamin'ny","vide_titre":"Tsy misy fandaharana","vide_app":"Ampidiro ny rakitra fandaharana nomen'ny tompon'andraikitra (FDL_Mon_Planning.html).","vide_nav":"Tsy misy fandaharana ao amin'ity pejy ity.","btn_charger":"Ampidiro ny fandaharana","btn_charger_recu":"Ampidiro ny fandaharana voaray","programme_mot":"Fandaharana","programme_du":"tamin'ny","a_heure":"amin'ny","date_inconnue":"daty tsy fantatra","en_ligne":"an-tserasera :","publie_le":"navoaka tamin'ny","st_epingle":"rakitra nampidirina tanana : voatahiry mandra-pisy fandaharana vaovao navoaka","st_ajour":"efa vaovao ny fandaharana ✓","st_nouveau":"voaray ny fandaharana vaovao ✓","st_horsligne":"tsy misy tambajotra : voatahiry ny dikan-teny farany","st_encours":"eo am-pijerena…","maj_titre":"Fanavaozana ny fandaharana","maj_texte":"Mihavao ho azy ny fandaharana rehefa manokatra ny rindranasa ianao ary misy internet.","maj_btn":"Hijery izao","maj_forcer":"Ampiasao ny dikan-teny an-tserasera","rapp_app_titre":"Fampahatsiahivana ao amin'ny rindranasa","rapp_app_texte":"Hampahafantatra anao amin'ny fampandrenesana ny findainao, na dia mihidy aza ny rindranasa.","la_veille":"Ny andro aloha amin'ny","le_dimanche":"Ny Alahady amin'ny","n_rappels":"{n} fampahatsiahivana voalahatra.","rapp_app_aide":"Raha tsy misy fampandrenesana mipoitra, avelao ny fampandrenesana ho an'ity rindranasa ity ao amin'ny fanamboarana Android.","nouveau_prog_titre":"Fandaharana vaovao","nouveau_prog_texte":"Rehefa mandefa fandaharana vaovao ny tompon'andraikitra (rakitra FDL_Mon_Planning.html), tehirizo ao amin'ny findainao dia ampidiro eto. Mihavao ho azy ny fampahatsiahivana.","rapp_tel_titre":"Fampahatsiahivana ao amin'ny findaiko","rapp_tel_texte":"Hiseho amin'ny fampandrenesana ny findainao ny fampahatsiahivana, na dia mihidy aza ity pejy ity : noforonina ao amin'ny rindranasa Kalandrie izany.","heure_debut":"Ora fiandohan'ny Alahady","btn_ics":"Ampio ao amin'ny kalandrie ny anjarako ({n})","ics_aide":"Aorian'ny fisintonana, sokafy ny rakitra « FDL_….ics » ary fidio ny Kalandrie (Google Agenda). Ny hetsika tsirairay dia mitondra ny andraikitrao ary mampiseho ny ekipa. Raha misy fiovana ny fandaharana, sokafy indray ny pejy vaovao ary averina : tsy misy mitovy indroa.","popup_info_titre":"Fampahatsiahivana rehefa misokatra","popup_info_texte":"Rehefa manokatra ity pejy ity ianao ny andro aloha na ny andro hanaovanao anjara, hisy varavarankely mampahatsiahy anao ny andraikitrao.","jour1":"","cal_titre":"Kalandrie ao amin'ny finday","cal_aide_app":"Ny hetsika dia mitondra ny andraikitrao sy ny ekipa, miaraka amin'ny alarma. Raha ampidirina indray, soloina ny taloha (tsy misy mitovy indroa).","btn_cal_app":"Ampio ao amin'ny kalandrie ao amin'ny finday ny anjarako ({n})","cal_ok":"{n} hetsika nampidirina tao amin'ny kalandrie ✓","cal_refuse":"Nolavina ny alalana amin'ny kalandrie. Avelao ao amin'ny fanamboarana Android.","cal_aucun":"Tsy nahita kalandrie azo ovaina tao amin'ity finday ity.","cal_erreur":"Tsy afaka nampiditra tao amin'ny kalandrie.","cal_encours":"eo am-pampidirana…"}},"jours":{"fr":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],"mg":["Alahady","Alatsinainy","Talata","Alarobia","Alakamisy","Zoma","Asabotsy"]},"mois":{"fr":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],"mg":["Janoary","Febroary","Martsa","Aprily","Mey","Jona","Jolay","Aogositra","Septambra","Oktobra","Novambra","Desambra"]},"jours_courts":{"fr":["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],"mg":["Alah.","Alats.","Tal.","Alar.","Alak.","Zom.","Asab."]},"mois_courts":{"fr":["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],"mg":["Jan.","Feb.","Mar.","Apr.","Mey","Jon.","Jol.","Aog.","Sep.","Okt.","Nov.","Des."]}};
+var LANGUES = {"textes":{"fr":{"titre":"Mon planning","sous_defaut":"Programme des dimanches","bienvenue_titre":"Bienvenue","bienvenue_texte":"Choisissez votre groupe, puis votre nom. Vous ne le ferez qu'une fois.","choix_nom":"Groupe {g} — qui êtes-vous ?","btn_changer":"Changer","lien_charger":"Charger un nouveau programme","moi_ligne":"{n} · groupe {g}","nav_moi":"Moi","nav_groupe":"Mon groupe","nav_dimanche":"Dimanche","nav_rappels":"Rappels","prochaine":"Ma prochaine participation","groupe_mot":"Groupe","vous":"← vous","prochaines":"Mes prochaines participations","passees":"Participations passées","aucune_part":"Aucune participation à venir.","plus_participation":"Vous n'avez plus de participation prévue dans ce programme.","pas_place":"Vous n'êtes pas encore placé(e) dans ce programme.","sur_programme":"Sur ce programme","stats_texte":"{n} participation(s) au total, dont {m} déjà passée(s).","groupe_titre":"Groupe {g} — tous les passages","note_surligne":"Votre nom est surligné.","col_dimanche":"Dimanche","dimanche_titre":"Programme d'un dimanche","aujourdhui":"Aujourd'hui","demain":"Demain","dans_jours":"dans {n} jours","il_y_a":"il y a {n} j","equipe_titre":"Équipe :","avec_mot":"Avec :","popup_demain":"Rappel — c'est demain","popup_aujourdhui":"Rappel — c'est aujourd'hui","hafatra_titre":"Message","popup_ok":"J'ai compris","footer":"Lecture seule · programme mis à jour le","vide_titre":"Aucun programme","vide_app":"Chargez le fichier du programme reçu des responsables (FDL_Mon_Planning.html).","vide_nav":"Cette page ne contient pas de programme.","btn_charger":"Charger le programme","btn_charger_recu":"Charger le programme reçu","programme_mot":"Programme","programme_du":"du","a_heure":"à","date_inconnue":"date inconnue","en_ligne":"en ligne :","publie_le":"publié le","st_epingle":"fichier chargé à la main : conservé jusqu'à la prochaine publication","st_ajour":"programme à jour ✓","st_nouveau":"nouveau programme reçu ✓","st_horsligne":"pas de connexion : dernière version conservée","st_encours":"vérification en cours…","maj_titre":"Mise à jour du programme","maj_texte":"Le programme se met à jour tout seul quand vous ouvrez l'application avec internet.","maj_btn":"Vérifier maintenant","maj_forcer":"Utiliser la version en ligne","rapp_app_titre":"Rappels dans l'application","rapp_app_texte":"Votre téléphone vous prévient par une notification, même si l'application est fermée.","la_veille":"La veille à","le_dimanche":"Le dimanche à","n_rappels":"{n} rappel(s) programmé(s).","rapp_app_aide":"Si aucune notification n'apparaît, autorisez les notifications pour cette application dans les réglages Android.","nouveau_prog_titre":"Nouveau programme","nouveau_prog_texte":"Quand les responsables envoient un nouveau programme (fichier FDL_Mon_Planning.html), enregistrez-le sur le téléphone puis chargez-le ici. Vos rappels sont mis à jour automatiquement.","rapp_tel_titre":"Rappels sur mon téléphone","rapp_tel_texte":"Le rappel s'affiche dans les notifications du téléphone, même si cette page est fermée : il est créé dans votre application Calendrier.","heure_debut":"Heure de début du dimanche","btn_ics":"Ajouter mes {n} participation(s) au calendrier","ics_aide":"Après le téléchargement, ouvrez le fichier « FDL_….ics » et choisissez Calendrier (Google Agenda). Chaque événement porte votre rôle et affiche l'équipe. Si le programme change, rouvrez la nouvelle page et recommencez : les événements sont mis à jour sans doublon.","popup_info_titre":"Pop-up à l'ouverture","popup_info_texte":"Quand vous ouvrez cette page la veille ou le jour de votre participation, une fenêtre vous rappelle votre rôle.","jour1":"er","cal_titre":"Calendrier du téléphone","cal_aide_app":"Les événements portent votre rôle et l'équipe, avec des alarmes. Si vous ajoutez de nouveau, les anciens événements sont remplacés (pas de doublon).","btn_cal_app":"Ajouter mes {n} participation(s) au calendrier du téléphone","cal_ok":"{n} événement(s) ajouté(s) à votre calendrier ✓","cal_refuse":"Autorisation du calendrier refusée. Autorisez-la dans les réglages Android.","cal_aucun":"Aucun calendrier modifiable trouvé sur ce téléphone.","cal_erreur":"Impossible d'ajouter au calendrier.","cal_encours":"ajout en cours…","lecteur_ouvrir":"Ouvrir sur baiboly.org","lecteur_fermer":"Fermer","lecteur_source":"Baiboly Malagasy 1865","lecteur_note":"Texte de l'édition de 1865 : il peut différer légèrement de votre Bible imprimée."},"mg":{"titre":"Ny fandaharako","sous_defaut":"Fandaharana ny Alahady","bienvenue_titre":"Tongasoa e !!!","bienvenue_texte":"Safidio ny vondrona misy anao, dia ny anaranao. Indray mandeha ihany no hataonao izany.","choix_nom":"Vondrona {g} — iza ianao?","btn_changer":"Hanova","lien_charger":"Hampiditra fandaharana vaovao","moi_ligne":"{n} · vondrona {g}","nav_moi":"Izaho","nav_groupe":"Vondrona","nav_dimanche":"Alahady","nav_rappels":"Fampahatsiahivana","prochaine":"Ny anjarako manaraka","groupe_mot":"Vondrona","vous":"← ianao","prochaines":"Ireo anjarako manaraka","passees":"Anjara efa lasa","aucune_part":"Tsy misy anjara ho avy.","plus_participation":"Tsy misy anjara voalahatra ho anao intsony amin'ity fandaharana ity.","pas_place":"Mbola tsy voasoratra ao amin'ity fandaharana ity ianao.","sur_programme":"Amin'ity fandaharana ity","stats_texte":"Anjara {n} rehetra, ka {m} efa lasa.","groupe_titre":"Vondrona {g} — ny fandaharana rehetra","note_surligne":"Voaloko mavo ny anaranao.","col_dimanche":"Alahady","dimanche_titre":"Fandaharana ny Alahady iray","aujourdhui":"Anio","demain":"Rahampitso","dans_jours":"afaka {n} andro","il_y_a":"{n} andro lasa","equipe_titre":"Ekipa :","avec_mot":"Miaraka amin'ny :","popup_demain":"Fampahatsiahivana — rahampitso izany","popup_aujourdhui":"Fampahatsiahivana — anio izany","hafatra_titre":"Hafatra","popup_ok":"Takatro","footer":"Vakiana fotsiny · fandaharana nohavaozina tamin'ny","vide_titre":"Tsy misy fandaharana","vide_app":"Ampidiro ny rakitra fandaharana nomen'ny tompon'andraikitra (FDL_Mon_Planning.html).","vide_nav":"Tsy misy fandaharana ao amin'ity pejy ity.","btn_charger":"Ampidiro ny fandaharana","btn_charger_recu":"Ampidiro ny fandaharana voaray","programme_mot":"Fandaharana","programme_du":"tamin'ny","a_heure":"amin'ny","date_inconnue":"daty tsy fantatra","en_ligne":"an-tserasera :","publie_le":"navoaka tamin'ny","st_epingle":"rakitra nampidirina tanana : voatahiry mandra-pisy fandaharana vaovao navoaka","st_ajour":"efa vaovao ny fandaharana ✓","st_nouveau":"voaray ny fandaharana vaovao ✓","st_horsligne":"tsy misy tambajotra : voatahiry ny dikan-teny farany","st_encours":"eo am-pijerena…","maj_titre":"Fanavaozana ny fandaharana","maj_texte":"Mihavao ho azy ny fandaharana rehefa manokatra ny rindranasa ianao ary misy internet.","maj_btn":"Hijery izao","maj_forcer":"Ampiasao ny dikan-teny an-tserasera","rapp_app_titre":"Fampahatsiahivana ao amin'ny rindranasa","rapp_app_texte":"Hampahafantatra anao amin'ny fampandrenesana ny findainao, na dia mihidy aza ny rindranasa.","la_veille":"Ny andro aloha amin'ny","le_dimanche":"Ny Alahady amin'ny","n_rappels":"{n} fampahatsiahivana voalahatra.","rapp_app_aide":"Raha tsy misy fampandrenesana mipoitra, avelao ny fampandrenesana ho an'ity rindranasa ity ao amin'ny fanamboarana Android.","nouveau_prog_titre":"Fandaharana vaovao","nouveau_prog_texte":"Rehefa mandefa fandaharana vaovao ny tompon'andraikitra (rakitra FDL_Mon_Planning.html), tehirizo ao amin'ny findainao dia ampidiro eto. Mihavao ho azy ny fampahatsiahivana.","rapp_tel_titre":"Fampahatsiahivana ao amin'ny findaiko","rapp_tel_texte":"Hiseho amin'ny fampandrenesana ny findainao ny fampahatsiahivana, na dia mihidy aza ity pejy ity : noforonina ao amin'ny rindranasa Kalandrie izany.","heure_debut":"Ora fiandohan'ny Alahady","btn_ics":"Ampio ao amin'ny kalandrie ny anjarako ({n})","ics_aide":"Aorian'ny fisintonana, sokafy ny rakitra « FDL_….ics » ary fidio ny Kalandrie (Google Agenda). Ny hetsika tsirairay dia mitondra ny andraikitrao ary mampiseho ny ekipa. Raha misy fiovana ny fandaharana, sokafy indray ny pejy vaovao ary averina : tsy misy mitovy indroa.","popup_info_titre":"Fampahatsiahivana rehefa misokatra","popup_info_texte":"Rehefa manokatra ity pejy ity ianao ny andro aloha na ny andro hanaovanao anjara, hisy varavarankely mampahatsiahy anao ny andraikitrao.","jour1":"","cal_titre":"Kalandrie ao amin'ny finday","cal_aide_app":"Ny hetsika dia mitondra ny andraikitrao sy ny ekipa, miaraka amin'ny alarma. Raha ampidirina indray, soloina ny taloha (tsy misy mitovy indroa).","btn_cal_app":"Ampio ao amin'ny kalandrie ao amin'ny finday ny anjarako ({n})","cal_ok":"{n} hetsika nampidirina tao amin'ny kalandrie ✓","cal_refuse":"Nolavina ny alalana amin'ny kalandrie. Avelao ao amin'ny fanamboarana Android.","cal_aucun":"Tsy nahita kalandrie azo ovaina tao amin'ity finday ity.","cal_erreur":"Tsy afaka nampiditra tao amin'ny kalandrie.","cal_encours":"eo am-pampidirana…","lecteur_ouvrir":"Sokafy ao amin'ny baiboly.org","lecteur_fermer":"Akatony","lecteur_source":"Baiboly Malagasy 1865","lecteur_note":"Dikan-teny 1865 ity : mety hisy fahasamihafana kely amin'ny Baiboly vita pirinty ananao."}},"jours":{"fr":["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],"mg":["Alahady","Alatsinainy","Talata","Alarobia","Alakamisy","Zoma","Asabotsy"]},"mois":{"fr":["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],"mg":["Janoary","Febroary","Martsa","Aprily","Mey","Jona","Jolay","Aogositra","Septambra","Oktobra","Novambra","Desambra"]},"jours_courts":{"fr":["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],"mg":["Alah.","Alats.","Tal.","Alar.","Alak.","Zom.","Asab."]},"mois_courts":{"fr":["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],"mg":["Jan.","Feb.","Mar.","Apr.","Mey","Jon.","Jol.","Aog.","Sep.","Okt.","Nov.","Des."]}};
 var DATA = JSON.parse(document.getElementById("donnees").textContent);
 var EN_APP = false;     /* true quand la page tourne dans l'application Android (pont natif "AndroidFDL") */
 try{ if(window.AndroidFDL){ EN_APP = true; } }catch(e){}
@@ -102,7 +118,13 @@ try{
   if(EN_APP){ var sd = window.AndroidFDL.donnees(); if(sd) DATA = plusRecent(DATA, JSON.parse(sd)); }       /* programme chargé / mis à jour */
   else { var st = window.localStorage.getItem("fdl_data"); if(st) DATA = plusRecent(DATA, JSON.parse(st)); }  /* dernière mise à jour reçue */
 }catch(e){}
-var ROLES = [["VVK VKT","Vavaka vakiteny"],["VKT 1","Vakiteny I"],["VKT 2","Vakiteny II"],["VKT 3","Vakiteny III"],["Rôle 5","Vavaka fangatahana"]];
+var ROLES = [];
+function majRoles(){   /* 4 rôles fixes + rôles supplémentaires réglés par les responsables (DATA.roles_sup) */
+  var sup = (DATA && DATA.roles_sup) ? DATA.roles_sup : (DATA && DATA.roles > 4 ? [{c:"VVK FGT",l:"Vavaka fangatahana"},{c:"VVK RKT",l:"Vavaka rakitra"}].slice(0, DATA.roles - 4) : []);
+  ROLES = [["VVK VKT","Vavaka vakiteny"],["VKT 1","Vakiteny I"],["VKT 2","Vakiteny II"],["VKT 3","Vakiteny III"]];
+  sup.forEach(function(r){ ROLES.push([r.c, r.l || r.c]); });
+}
+majRoles();
 /* langue : "fr" (défaut) ou "mg" ; les textes personnalisés (DATA.textes) passent avant la langue */
 function langueProjet(){ var l = DATA && DATA.langue; return (l && LANGUES.textes[l]) ? l : "fr"; }   /* langue proposée par les responsables */
 function langue(){
@@ -189,9 +211,11 @@ function plier(ligne){
   out.push(reste); return out;
 }
 function lectDe(lect, role){ return lect ? (lect[String(role+1)] || null) : null; }   /* rôles VKT 1/2/3 = codes 2/3/4 */
+var LECTS = [];                                           /* passages affichés (le bouton garde son numéro) */
 function htmlLecture(l){
   if(!l) return "";
   var txt = '📖 ' + esc(l.t);
+  if(l.v && l.v.length){ LECTS.push(l); return '<button type="button" class="lect lecbtn" data-lect="'+(LECTS.length-1)+'">'+txt+'</button>'; }
   if(l.u && /^https?:\/\//.test(l.u)) return '<a class="lect" href="'+esc(l.u)+'"'+(EN_APP ? '' : ' target="_blank" rel="noopener"')+'>'+txt+'</a>';
   return '<span class="lect">'+txt+'</span>';
 }
@@ -248,7 +272,7 @@ function telecharger(url){
 }
 function appliquerMaj(d, txt){
   if(!d.source && DATA.source){ d.source = DATA.source; txt = JSON.stringify(d); }   /* on garde l'adresse si la nouvelle version ne la contient pas */
-  DATA = d;
+  DATA = d; majRoles();
   try{
     if(EN_APP){ if(window.AndroidFDL.enregistrerProgramme) window.AndroidFDL.enregistrerProgramme(txt); }
     else { ecrire("fdl_data", d); }
@@ -256,6 +280,7 @@ function appliquerMaj(d, txt){
   effacer("fdl_pin");
   etat.dimanche = null;
   render();
+  popupHafatra();
 }
 function epingleActif(){
   /* fichier chargé à la main dans l'application : conservé tant qu'aucune NOUVELLE publication n'arrive */
@@ -530,12 +555,12 @@ function appliquerTextesFixes(){
   memoriserLangue();
   var bl = document.getElementById("btnLangue");
   if(bl){ bl.hidden = !(DATA && DATA.langue_libre); bl.textContent = langue() === "mg" ? "Français" : "Malagasy"; bl.onclick = basculerLangue; }
-  ROLES[4][0] = T("role5_court");
   var h1 = document.querySelector("header h1"); if(h1) h1.textContent = T("titre");
   document.title = T("titre") + " — FJKM";
   var bc = document.getElementById("btnChanger"); if(bc) bc.textContent = T("btn_changer");
 }
 function render(){
+  LECTS.length = 0;
   appliquerTextesFixes();
   var sous = document.getElementById("sous");
   sous.textContent = periodeTxt(DATA) || T("sous_defaut");
@@ -544,7 +569,7 @@ function render(){
   if(EN_APP && etat.onglet !== "rappels") programmerNatifs();
   document.getElementById("btnChanger").hidden = false; nav.hidden = false;
   var h = '<div class="note" style="margin:0 2px 8px">'+esc(T("moi_ligne").replace("{n}", etat.moi.n).replace("{g}", etat.moi.g))+'</div>';
-  if(etat.onglet === "moi") h += ongletMoi();
+  if(etat.onglet === "moi") h += bandeauHafatra() + ongletMoi();
   else if(etat.onglet === "groupe") h += ongletGroupe();
   else if(etat.onglet === "dimanche") h += ongletDimanche();
   else h += ongletRappels();
@@ -577,6 +602,26 @@ function branchRappels(){
   var bf = document.getElementById("btnForcer"); if(bf) bf.onclick = function(){ lancerMaj(true, true); };
 }
 
+function isoAujourdhui(){ var n = new Date(); return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2); }
+function hafatraActif(){          /* message pour tous publié par les responsables (vide ou périmé : aucun) */
+  var h = DATA && DATA.hafatra;
+  if(!h || !h.t || !String(h.t).trim()) return null;
+  if(h.jusqu && String(h.jusqu) < isoAujourdhui()) return null;
+  return h;
+}
+function bandeauHafatra(){
+  var h = hafatraActif(); if(!h) return "";
+  return '<div class="carte hafatra"><h2>📣 '+esc(T("hafatra_titre"))+'</h2><div class="msg">'+esc(h.t)+'</div></div>';
+}
+function popupHafatra(){          /* fenêtre affichée une seule fois par message ; renvoie true si elle s'affiche */
+  var h = hafatraActif();
+  if(!h || lire("fdl_hafatra_vu", "") === (h.id || h.t)) return false;
+  var pop = document.getElementById("popup");
+  pop.innerHTML = '<div class="boite"><h3>📣 '+esc(T("hafatra_titre"))+'</h3><div class="msg">'+esc(h.t)+'</div><button class="bouton" id="popOk">'+esc(T("popup_ok"))+'</button></div>';
+  pop.hidden = false;
+  document.getElementById("popOk").onclick = function(){ ecrire("fdl_hafatra_vu", h.id || h.t); pop.hidden = true; popupRappel(); };
+  return true;
+}
 function popupRappel(){
   if(!moiValide()) return;
   var p = partsMoi().filter(function(x){ return jours(x.date) >= 0; })[0];
@@ -597,9 +642,26 @@ function popupRappel(){
 
 document.getElementById("btnChanger").onclick = function(){ effacer("fdl_moi"); etat.moi = null; etat.choixGroupe = null; render(); };
 
-window.FDL = {evenementsCalendrier:evenementsCalendrier, DATA:DATA, etat:etat, mesParticipations:mesParticipations, construireICS:construireICS, dureeICS:dureeICS, render:render, popupRappel:popupRappel, jours:jours, rappelsNatifs:rappelsNatifs, programmerNatifs:programmerNatifs, EN_APP:EN_APP, verifierMaj:verifierMaj, lancerMaj:lancerMaj, getData:function(){ return DATA; }};
+function fermerLecteur(){ document.getElementById("lecteur").hidden = true; }
+function ouvrirLecteur(l){
+  if(!l || !l.v || !l.v.length) return;
+  var h = '<div class="boite"><h3>📖 ' + esc(l.t) + '</h3><div class="versets">';
+  l.v.forEach(function(x){ h += '<p><sup>' + esc(x[0]) + '</sup>' + esc(x[1]) + '</p>'; });
+  h += '</div><div class="src">' + esc(T("lecteur_source")) + ' — ' + esc(T("lecteur_note")) + '</div><div class="actions">';
+  if(l.u && /^https?:\/\//.test(l.u)) h += '<a class="bouton sec" href="' + esc(l.u) + '"' + (EN_APP ? '' : ' target="_blank" rel="noopener"') + '>' + esc(T("lecteur_ouvrir")) + '</a>';
+  h += '<button type="button" class="bouton" id="lecFermer">' + esc(T("lecteur_fermer")) + '</button></div></div>';
+  var z = document.getElementById("lecteur"); z.innerHTML = h; z.hidden = false;
+  document.getElementById("lecFermer").onclick = fermerLecteur;
+  z.onclick = function(e){ if(e.target === z) fermerLecteur(); };
+}
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-lect]") : null;
+  if(b){ e.preventDefault(); ouvrirLecteur(LECTS[+b.getAttribute("data-lect")]); }
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape") fermerLecteur(); });
+window.FDL = {ouvrirLecteur:ouvrirLecteur, evenementsCalendrier:evenementsCalendrier, DATA:DATA, etat:etat, mesParticipations:mesParticipations, construireICS:construireICS, dureeICS:dureeICS, render:render, popupRappel:popupRappel, popupHafatra:popupHafatra, hafatraActif:hafatraActif, jours:jours, rappelsNatifs:rappelsNatifs, programmerNatifs:programmerNatifs, EN_APP:EN_APP, verifierMaj:verifierMaj, lancerMaj:lancerMaj, getData:function(){ return DATA; }};
 render();
-popupRappel();
+if(!popupHafatra()) popupRappel();
 lancerMaj(false);
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") lancerMaj(false); });
 })();
