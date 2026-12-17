@@ -19,12 +19,27 @@ jobs:
       - name: Accepter les licences Android (le SDK est déjà installé sur le serveur)
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
 
-      - name: Construire l'APK
+      - name: Preparer la cle de signature (secrets GitHub)
+        env:
+          FDL_KEYSTORE_BASE64: ${{ secrets.FDL_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$FDL_KEYSTORE_BASE64" ]; then
+            echo "ERREUR : le secret FDL_KEYSTORE_BASE64 est absent. Voir SECRETS_GITHUB.txt (4 secrets a creer une seule fois)."
+            exit 1
+          fi
+          echo "$FDL_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/fdl-cle.jks"
+
+      - name: Construire l'APK signe
+        env:
+          FDL_KEYSTORE_FILE: ${{ runner.temp }}/fdl-cle.jks
+          FDL_KEYSTORE_PASSWORD: ${{ secrets.FDL_KEYSTORE_PASSWORD }}
+          FDL_KEY_ALIAS: ${{ secrets.FDL_KEY_ALIAS }}
+          FDL_KEY_PASSWORD: ${{ secrets.FDL_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
 
       - uses: actions/upload-artifact@v4
         with:
           name: FDL-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/release/app-release.apk
