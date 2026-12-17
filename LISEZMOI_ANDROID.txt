@@ -25,17 +25,18 @@ Methode A - sans rien installer sur votre ordinateur (GitHub, gratuit)
      d'activer les workflows, acceptez). Patientez 5 a 10 minutes jusqu'a la pastille verte.
      Si rien ne demarre : Actions > "Construire l'APK" > "Run workflow".
   5. Cliquez sur la construction terminee. En bas de la page, section "Artifacts" :
-     telechargez "FDL-apk" (un .zip). Dezippez-le : vous obtenez  app-debug.apk .
+     telechargez "FDL-apk" (un .zip). Dezippez-le : vous obtenez  app-release.apk .
 
 Methode B - avec Android Studio (gratuit, a installer)
   1. Ouvrez Android Studio > "Open" > dossier FDL_Android. Attendez la fin de la synchronisation.
   2. Menu Build > Build Bundle(s) / APK(s) > Build APK(s).
-  3. Le fichier est dans app\build\outputs\apk\debug\app-debug.apk
+  3. Le fichier est dans app\build\outputs\apk\release\app-release.apk
+  (Depuis la version 1.1, la methode B demande la cle de signature en variables d'environnement : preferez la methode A.)
 
 ----------------------------------------------------------------------
 2) INSTALLER SUR UN TELEPHONE
 ----------------------------------------------------------------------
-  1. Envoyez app-debug.apk sur le telephone (cle USB, Google Drive, Bluetooth, partage de fichiers...).
+  1. Envoyez app-release.apk sur le telephone (cle USB, Google Drive, Bluetooth, partage de fichiers...).
   2. Ouvrez le fichier. Android demande d'autoriser "l'installation d'applications
      inconnues" pour l'application utilisee : acceptez. Si Play Protect affiche un
      avertissement, choisissez "Installer quand meme" (l'application n'est pas publiee
@@ -75,17 +76,24 @@ Methode B - avec Android Studio (gratuit, a installer)
   evenements ajoutes par l'application (pas de doublon).
 
 ----------------------------------------------------------------------
-5) METTRE A JOUR L'APPLICATION (nouvelle version du projet)
+5) METTRE A JOUR L'APPLICATION (cle de signature FIXE, version 1.1 et suivantes)
 ----------------------------------------------------------------------
-  1. Dans le depot GitHub : "Add file" > "Upload files", glissez le dossier "app" du nouveau projet
-     (les fichiers de meme nom sont remplaces), puis "Commit changes". Une nouvelle construction demarre.
-  2. Telechargez le nouvel APK (Actions > derniere construction > Artifacts).
-  3. SUR LE TELEPHONE : desinstallez d'abord l'ancienne version (chaque construction est signee
-     differemment, Android refuse sinon : "application non installee"). Installez ensuite le nouvel APK
-     et rechargez le programme (ou laissez la mise a jour en ligne le faire).
+  A FAIRE UNE SEULE FOIS (avant la premiere construction de la version 1.1) :
+    a) Dans le depot GitHub de l'application : Settings > Secrets and variables > Actions > New repository secret.
+       Creez les 4 secrets indiques dans le fichier SECRETS_GITHUB.txt (FDL_KEY_ALIAS, FDL_KEYSTORE_PASSWORD,
+       FDL_KEY_PASSWORD, FDL_KEYSTORE_BASE64). ATTENTION : ne mettez JAMAIS fdl-cle.jks ni SECRETS_GITHUB.txt dans le depot.
+    b) Gardez fdl-cle.jks et SECRETS_GITHUB.txt en lieu sur (2 copies) : si la cle est perdue, tout le monde devra
+       de nouveau desinstaller puis reinstaller.
+  CHAQUE MISE A JOUR :
+    1. Dans le depot : "Add file" > "Upload files", glissez le dossier "app" ET le dossier ".github" du nouveau projet
+       (les fichiers de meme nom sont remplaces), puis "Commit changes". Une nouvelle construction demarre.
+    2. Telechargez le nouvel APK (Actions > derniere construction > Artifacts > FDL-apk).
+    3. Envoyez-le aux membres : ils l'installent PAR-DESSUS l'ancienne version (rien a desinstaller, rien n'est perdu).
+  PASSAGE UNIQUE vers la version 1.1 : les membres qui ont une version construite AVANT la cle fixe doivent desinstaller
+  l'ancienne version une seule fois, puis installer la 1.1 (choix du groupe et du nom a refaire une fois).
+  Ensuite, toutes les mises a jour s'installent normalement par-dessus.
   La LANGUE et les TEXTES de la page (onglet "5. Langue et textes" de l'application FDL) arrivent avec le programme :
-  pas besoin de refaire l'APK pour les changer. L'APK doit etre refait UNE fois pour la version malagasy complete
-  (nouvelle page integree + messages natifs traduits). L'APK n'est a refaire que si le projet lui-meme change.
+  pas besoin de refaire l'APK pour les changer. L'APK n'est a refaire que si le projet lui-meme change.
 
 ----------------------------------------------------------------------
 6) SI LA CONSTRUCTION ECHOUE
@@ -94,3 +102,8 @@ Methode B - avec Android Studio (gratuit, a installer)
   affiche et envoyez-le moi. Je corrige le projet.
 
 Fichiers importants : app\src\main\java\mg\fjkm\fdl\ (code), app\src\main\assets\index.html (page).
+
+Nouveau : MESSAGE POUR TOUS (hafatra). L'application verifie environ chaque heure s'il y a un nouveau message publie en ligne et affiche
+une notification (canal "Messages pour tous"). Fichiers ajoutes : Verif.java, VerifReceiver.java (+ declaration dans AndroidManifest.xml).
+A l'ouverture, le message s'affiche aussi en fenetre dans la page.
+

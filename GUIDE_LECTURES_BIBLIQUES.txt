@@ -12,6 +12,15 @@ CE QUE CA FAIT
   Les passages sont les memes pour les deux groupes (Fidirana 1 et 2) le meme dimanche.
   Le role "Vavaka vakiteny" (VVK VKT) n'a pas de passage.
 
+LECTEUR DE VERSETS (hors ligne)
+  Un appui sur le passage ouvre une fenetre qui affiche EXACTEMENT les versets du passage (par exemple
+  "Jaona 2, 3-10" = versets 3 a 10), avec leur numero. Le texte est celui du Baiboly Malagasy 1865 (domaine public,
+  le meme que baiboly.org) et il est dans la page : aucune connexion n'est necessaire pour le lire.
+  Le bouton "Ouvrir sur baiboly.org" ouvre le chapitre complet dans le navigateur (internet necessaire).
+  ATTENTION : c'est l'edition de 1865 ; elle peut differer un peu de la Bible imprimee de l'eglise (edition plus recente).
+  Dans l'onglet 6, la case "Afficher les versets dans la page" peut etre decochee : la page est alors plus petite
+  (environ 100 Ko de moins pour une annee de lectures) et un appui sur le passage ouvre directement le site.
+
 1) UNE SEULE FOIS : l'adresse de la Bible en ligne
   Onglet "6. Lectures bibliques" > bouton "Utiliser baiboly.org" (Baiboly Malagasy).
   (Les nouveaux projets l'ont deja par defaut.)
@@ -26,12 +35,27 @@ CE QUE CA FAIT
 
 2) SAISIR LES PASSAGES (apres avoir genere le programme)
   - Double-clic sur une case du tableau, ou "Modifier..." : tapez le passage (vide = effacer).
-  - Ou copiez 3 colonnes depuis Excel (VKT 1, VKT 2, VKT 3) puis "Coller depuis Excel". Elles suivent l'ordre des
-    dimanches. Si la 1re colonne est une DATE (JJ/MM/AAAA), chaque ligne va a sa date.
-  - Ou "Importer un fichier Excel / CSV...".
+  - Ou par un fichier Excel (le plus pratique pour toute la periode) :
+      a) bouton "Creer un modele Excel..." : fichier avec UNE LIGNE PAR DIMANCHE ;
+      b) remplissez les colonnes VKT 1, VKT 2, VKT 3, enregistrez ;
+      c) bouton "Importer un fichier Excel / CSV...".
+    FORME DU FICHIER :
+        Dimanche     | VKT 1 (Vakiteny I) | VKT 2 (Vakiteny II) | VKT 3 (Vakiteny III)
+        05/07/2026   | Lioka 1, 2-10      | Marka 2, 1-5        | Jaona 3, 1-8
+        12/07/2026   |                    |                     |                          <- dimanche sans passage
+        19/07/2026   | Matio 5, 1-12      |                     | Romana 8, 1-4
+      Regles : 1re feuille du classeur ; ligne 1 = en-tete (ignoree) ; colonne A = date du dimanche (vraie date
+      Excel ou texte JJ/MM/AAAA) ; un passage par case ; case vide = pas de passage.
+      Sans colonne de dates (3 colonnes seulement), les lignes suivent l'ordre des dimanches du programme.
+      Un fichier CSV ou texte (colonnes separees par des tabulations ou des ";") marche aussi.
+  - Ou copiez les cellules dans Excel puis "Coller depuis Excel" (memes regles).
   Ecritures comprises : Lioka 1, 2-10   Lioka 1:2-10   Lioka 1   1 Korintiana 13, 4-7   Asan'ny Apostoly 2, 1-4
   (les noms de livres en malagasy, ainsi que les noms francais usuels, sont reconnus).
+  ABREVIATIONS : celles du calendrier FJKM sont comprises telles quelles (Sal.67 : 1 - 7, Mat.10 :1 - 10, 1Pet.3 : 1 - 7,
+  Jod. 24 - 25, 1Tan.23 : 1 - 5...) et affichees avec le nom complet (Salamo 67, 1-7 ; Matio 10, 1-10 ; 1 Petera 3, 1-7 ;
+  Joda 24-25). Exemple : Perikopa_FJKM_2027.xlsx (calendrier 2027 deja saisi, pret a importer).
   Un passage non reconnu s'affiche quand meme, mais sans lien : verifiez l'orthographe du livre.
+  Exemple de fichier : Modele_lectures_exemple.xlsx
 
 3) ENVOYER AUX MEMBRES
   "Page mobile..." ou "Publier en ligne..." (comme d'habitude) : les passages et les liens voyagent avec le programme.
